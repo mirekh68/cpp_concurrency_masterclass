@@ -1,0 +1,2 @@
+add_executable(s1_how_to_handle_join_in_exception_scenarios main.cpp)
+target_link_libraries(s1_how_to_handle_join_in_exception_scenarios PRIVATE common Threads::Threads)

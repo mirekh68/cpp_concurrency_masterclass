@@ -1,27 +1,26 @@
-#include <boost/thread.hpp>
-#include <boost/thread/barrier.hpp>
-#include <boost/bind.hpp>
-#include <boost/atomic.hpp>
+#include <thread>
+#include <barrier>
+#include <atomic>
 #include <iostream>
 
-void func(boost::barrier& cur_barier, boost::atomic<int>& counter)
+void func(std::barrier<>& cur_barier, std::atomic<int>& counter)
 {
     ++counter;
     //std::cout  << counter << "\n";
-    cur_barier.wait();
+    cur_barier.arrive_and_wait();
     std::cout << "Current value after barrier :" << counter << "\n";
 }
 
 int main()
 {
-    boost::barrier bar(3);
-    boost::atomic<int> current(0);
-    boost::thread thr1(boost::bind(&func, boost::ref(bar), boost::ref(current)));
-    boost::thread thr2(boost::bind(&func, boost::ref(bar), boost::ref(current)));
-    boost::thread thr3(boost::bind(&func, boost::ref(bar), boost::ref(current)));
-    boost::thread thr4(boost::bind(&func, boost::ref(bar), boost::ref(current)));
-    boost::thread thr5(boost::bind(&func, boost::ref(bar), boost::ref(current)));
-    boost::thread thr6(boost::bind(&func, boost::ref(bar), boost::ref(current)));
+    std::barrier bar(3);
+    std::atomic<int> current(0);
+    std::thread thr1(func, std::ref(bar), std::ref(current));
+    std::thread thr2(func, std::ref(bar), std::ref(current));
+    std::thread thr3(func, std::ref(bar), std::ref(current));
+    std::thread thr4(func, std::ref(bar), std::ref(current));
+    std::thread thr5(func, std::ref(bar), std::ref(current));
+    std::thread thr6(func, std::ref(bar), std::ref(current));
     thr1.join();
     thr2.join();
     thr3.join();

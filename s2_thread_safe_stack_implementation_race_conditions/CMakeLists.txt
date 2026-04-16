@@ -1,0 +1,2 @@
+add_executable(s2_thread_safe_stack_implementation_race_conditions main.cpp)
+target_link_libraries(s2_thread_safe_stack_implementation_race_conditions PRIVATE Threads::Threads)

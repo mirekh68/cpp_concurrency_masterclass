@@ -1,0 +1,2 @@
+add_executable(s3_introduction_to_condition_variables main.cpp)
+target_link_libraries(s3_introduction_to_condition_variables PRIVATE Threads::Threads)

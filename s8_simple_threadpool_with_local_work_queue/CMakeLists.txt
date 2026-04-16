@@ -1,0 +1,2 @@
+add_executable(s8_simple_threadpool_with_local_work_queue main.cpp)
+target_link_libraries(s8_simple_threadpool_with_local_work_queue PRIVATE common Threads::Threads)

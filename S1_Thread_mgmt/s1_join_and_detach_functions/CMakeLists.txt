@@ -1,0 +1,2 @@
+add_executable(s1_join_and_detach_functions main.cpp)
+target_link_libraries(s1_join_and_detach_functions PRIVATE Threads::Threads)

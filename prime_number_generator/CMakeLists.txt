@@ -1,0 +1,2 @@
+add_executable(prime_number_generator main.cpp)
+target_link_libraries(prime_number_generator PRIVATE Threads::Threads)

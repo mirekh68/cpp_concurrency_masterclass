@@ -11,6 +11,7 @@
 #include "common_objs.h"
 
 #include "utils.h"
+#include <functional>
 
 
 class thread_pool_waiting_other_tasks {
@@ -119,8 +120,7 @@ struct sorter {
 
 		result.splice(result.end(), new_higher);
 
-		//while(new_lower.wait_for(std::chrono::seconds(0))== std::future_status::timeout)
-		while (!new_lower._Is_ready())
+		while (new_lower.wait_for(std::chrono::seconds(0)) == std::future_status::timeout)
 		{
 			pool.run_pending_task();
 		}

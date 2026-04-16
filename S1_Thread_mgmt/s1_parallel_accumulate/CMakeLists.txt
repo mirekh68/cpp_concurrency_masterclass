@@ -1,0 +1,2 @@
+add_executable(s1_parallel_accumulate main.cpp)
+target_link_libraries(s1_parallel_accumulate PRIVATE Threads::Threads)

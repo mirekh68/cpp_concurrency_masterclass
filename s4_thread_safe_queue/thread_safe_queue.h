@@ -263,7 +263,7 @@ class sequential_queue5 {
 	std::mutex head_mutex;
 	std::mutex tail_mutex;
 
-	std::condition_variable cv;
+	std::condition_variable head_condition;
 
 	node* get_tail()
 	{
@@ -308,7 +308,7 @@ class sequential_queue5 {
 			tail = new_tail;
 		}
 
-		cv.notify_one();
+		head_condition.notify_one();
 	}
 
 	std::shared_ptr<T> pop()

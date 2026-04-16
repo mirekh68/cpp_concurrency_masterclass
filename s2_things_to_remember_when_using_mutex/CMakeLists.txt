@@ -1,0 +1,2 @@
+add_executable(s2_things_to_remember_when_using_mutex main.cpp)
+target_link_libraries(s2_things_to_remember_when_using_mutex PRIVATE Threads::Threads)

@@ -1,0 +1,2 @@
+add_executable(s1_how_to_launch_a_thread main.cpp)
+target_link_libraries(s1_how_to_launch_a_thread PRIVATE Threads::Threads)

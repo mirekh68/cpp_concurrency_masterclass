@@ -2,6 +2,7 @@
 #include <thread>         
 #include <future>         
 #include <stdexcept>   
+#include <cmath>
 
 void throw_exception()
 {

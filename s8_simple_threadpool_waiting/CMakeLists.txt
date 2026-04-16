@@ -1,0 +1,2 @@
+add_executable(s8_simple_threadpool_waiting main.cpp)
+target_link_libraries(s8_simple_threadpool_waiting PRIVATE common Threads::Threads)

@@ -16,8 +16,8 @@ public:
 
 	bank_account(double _balance, std::string _name) :balance(_balance), name(_name) {}
 
-	bank_account(bank_account& const) = delete;
-	bank_account& operator=(bank_account& const) = delete;
+	bank_account(bank_account const&) = delete;
+	bank_account& operator=(bank_account const&) = delete;
 
 	void withdraw(double amount)
 	{

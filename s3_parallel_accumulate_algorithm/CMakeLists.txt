@@ -1,0 +1,2 @@
+add_executable(s3_parallel_accumulate_algorithm main.cpp)
+target_link_libraries(s3_parallel_accumulate_algorithm PRIVATE Threads::Threads)

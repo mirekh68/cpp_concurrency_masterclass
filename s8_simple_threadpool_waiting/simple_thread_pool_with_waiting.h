@@ -10,6 +10,7 @@
 #include "common_objs.h"
 
 #include "utils.h"
+#include <functional>
 
 class thread_pool_waiting {
 

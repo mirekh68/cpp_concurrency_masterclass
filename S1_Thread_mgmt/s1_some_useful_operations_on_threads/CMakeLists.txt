@@ -1,0 +1,2 @@
+add_executable(s1_some_useful_operations_on_threads main.cpp)
+target_link_libraries(s1_some_useful_operations_on_threads PRIVATE Threads::Threads)

@@ -1,0 +1,2 @@
+add_executable(s1_joinability_of_thread main.cpp)
+target_link_libraries(s1_joinability_of_thread PRIVATE Threads::Threads)

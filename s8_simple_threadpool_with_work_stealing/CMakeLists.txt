@@ -1,0 +1,2 @@
+add_executable(s8_simple_threadpool_with_work_stealing main.cpp)
+target_link_libraries(s8_simple_threadpool_with_work_stealing PRIVATE common Threads::Threads)

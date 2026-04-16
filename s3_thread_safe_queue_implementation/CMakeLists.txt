@@ -1,0 +1,2 @@
+add_executable(s3_thread_safe_queue_implementation main.cpp)
+target_link_libraries(s3_thread_safe_queue_implementation PRIVATE Threads::Threads)

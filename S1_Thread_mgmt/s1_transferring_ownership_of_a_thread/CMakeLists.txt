@@ -1,0 +1,2 @@
+add_executable(s1_transferring_ownership_of_a_thread main.cpp)
+target_link_libraries(s1_transferring_ownership_of_a_thread PRIVATE Threads::Threads)

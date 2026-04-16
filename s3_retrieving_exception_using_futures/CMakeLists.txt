@@ -1,0 +1,2 @@
+add_executable(s3_retrieving_exception_using_futures main.cpp)
+target_link_libraries(s3_retrieving_exception_using_futures PRIVATE Threads::Threads)

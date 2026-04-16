@@ -1,4 +1,4 @@
-//#include <experimental/coroutine>
+//#include <std/coroutine>
 //
 //#include <iostream>
 //#include <cassert>
@@ -7,7 +7,7 @@
 //class my_resumable {
 //public:
 //    struct promise_type;
-//    using coro_handle = std::experimental::coroutine_handle<promise_type>;
+//    using coro_handle = std::std::coroutine_handle<promise_type>;
 //    my_resumable(coro_handle handle) : handle_(handle) { assert(handle); }
 //    my_resumable(my_resumable&) = delete;
 //    my_resumable(my_resumable&&) = delete;
@@ -22,12 +22,12 @@
 //};
 //
 //struct my_resumable::promise_type {
-//    using coro_handle = std::experimental::coroutine_handle<promise_type>;
+//    using coro_handle = std::std::coroutine_handle<promise_type>;
 //    auto get_return_object() noexcept {
 //        return coro_handle::from_promise(*this);
 //    }
-//    auto initial_suspend() noexcept { return std::experimental::suspend_always(); }
-//    auto final_suspend() noexcept{ return std::experimental::suspend_always(); }
+//    auto initial_suspend() noexcept { return std::std::suspend_always(); }
+//    auto final_suspend() noexcept{ return std::std::suspend_always(); }
 //    void return_void() noexcept {}
 //    void unhandled_exception() noexcept {
 //        std::terminate();
@@ -36,7 +36,7 @@
 //
 //my_resumable foo() {
 //    std::cout << "Hello" << std::endl;
-//    co_await std::experimental::suspend_always();
+//    co_await std::std::suspend_always();
 //    std::cout << "World" << std::endl;
 //}
 //
@@ -67,7 +67,7 @@
 //
 
 
-#include <experimental/coroutine>
+#include <coroutine>
 #include <memory>
 #include <iostream>
 
@@ -75,7 +75,7 @@ template<typename T>
 struct Generator {
 
     struct promise_type;
-    using handle_type = experimental::coroutine_handle<promise_type>;
+    using handle_type = std::coroutine_handle<promise_type>;
 
     Generator(handle_type h) : coro(h) {}                         // (3)
     handle_type coro;
@@ -106,21 +106,21 @@ struct Generator {
         ~promise_type() = default;
 
         auto initial_suspend() {                                 // (4)
-            return experimental::suspend_always();
+            return std::suspend_always();
         }
         auto  final_suspend() noexcept {
-            return experimental::suspend_always();
+            return std::suspend_always();
         }
         auto get_return_object() {                               // (2)
-            return Generator{ experimental::handle_type::from_promise(*this) };
+            return Generator{ handle_type::from_promise(*this) };
         }
         void return_void() {
-            experimental::suspend_never();
+            std::suspend_never();
         }
 
         auto yield_value(const T value) {                        // (6) 
             current_value = value;
-            return experimental::suspend_always{};
+            return std::suspend_always{};
         }
         void unhandled_exception() {
             std::exit(1);
@@ -138,10 +138,10 @@ Generator<int> getNext(int start = 0, int step = 1) noexcept {
         value += step;
     }
 }
+ 
+int main(int argc, char** argv) {
 
-int main() {
-
-    std::cout << std::endl;
+    std::cout << "Executing program:" << argv[0] << std::endl;
 
     std::cout << "getNext():";
     auto gen = getNext();

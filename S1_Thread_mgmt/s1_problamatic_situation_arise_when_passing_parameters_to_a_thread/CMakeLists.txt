@@ -1,0 +1,2 @@
+add_executable(s1_problamatic_situation_arise_when_passing_parameters_to_a_thread main.cpp)
+target_link_libraries(s1_problamatic_situation_arise_when_passing_parameters_to_a_thread PRIVATE Threads::Threads)

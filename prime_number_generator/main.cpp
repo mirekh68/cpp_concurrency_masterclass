@@ -2,8 +2,6 @@
 #include <cstring>
 #include <thread>
 
-#include <experimental/coroutine>
-
 using namespace std;
 
 void SieveOfEratosthenes(const unsigned int num) 

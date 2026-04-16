@@ -1,0 +1,2 @@
+add_executable(s3_introduction_to_futures_and_async_tasks main.cpp)
+target_link_libraries(s3_introduction_to_futures_and_async_tasks PRIVATE Threads::Threads)

@@ -1,0 +1,2 @@
+add_executable(s3_communication_between_threads_using_promises main.cpp)
+target_link_libraries(s3_communication_between_threads_using_promises PRIVATE Threads::Threads)
